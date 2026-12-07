@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erica（巫筠慧）｜個人保單保障一覽表</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --navy-900: #152942;
+      --navy-800: #1e3a5f;
+      --navy-700: #2b4c75;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-50: #f0fdfa;
+      --teal-200: #99f6e4;
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --rose-700: #be123c;
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+      --indigo-700: #4338ca;
+      --indigo-50: #eef2ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(21, 41, 66, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    /* ============ HERO HEADER ============ */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 58%, #155e75 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 30px 28px 26px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 4px;
+    }
+
+    /* ============ NAV TABS ============ */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 130px;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--slate-100);
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.22);
+    }
+
+    /* ============ SECTION HEADINGS ============ */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--teal-600);
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    /* ============ 6-PILLAR COVERAGE GRID ============ */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      break-inside: avoid;
+    }
+
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pillar-icon-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-life { background: var(--indigo-50); color: var(--indigo-700); }
+    .icon-accident { background: var(--amber-50); color: var(--amber-700); }
+    .icon-medical { background: var(--teal-50); color: var(--teal-700); }
+    .icon-ci { background: var(--rose-50); color: var(--rose-700); }
+    .icon-cancer { background: #fdf2f8; color: #be185d; }
+    .icon-waiver { background: #eff6ff; color: #1d4ed8; }
+
+    .pillar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .pillar-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    .pillar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-200); }
+    .badge-warn { background: var(--amber-50); color: var(--amber-700); border: 1px solid var(--amber-200); }
+
+    .pillar-highlight {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--navy-800);
+    }
+
+    .pillar-highlight .big-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+    }
+
+    .pillar-highlight .big-desc {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin-top: 3px;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--slate-700);
+    }
+
+    .pillar-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .pillar-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pillar-list .item-name {
+      color: var(--slate-600);
+    }
+
+    .pillar-list .item-val {
+      font-weight: 700;
+      color: var(--slate-900);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pillar-foot {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* ============ SCENARIO MATRIX ============ */
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--slate-100);
+      color: var(--navy-900);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--slate-200);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-cancelled {
+      background: var(--slate-100);
+      color: var(--slate-500);
+      text-decoration: line-through;
+    }
+
+    .row-cancelled td {
+      color: var(--slate-400);
+      background: #fafafa;
+    }
+
+    .tag-co {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .tag-fg { background: #e0f2fe; color: #0369a1; }
+    .tag-tw { background: #dcfce7; color: #047857; }
+    .tag-cy { background: #f3e8ff; color: #6b21a8; }
+
+    .subtotal-row td {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--navy-900);
+      border-top: 2px solid var(--slate-200);
+    }
+
+    /* ============ TWO-COLUMN REVIEW ============ */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .review-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .review-list li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .review-pro {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-200);
+      color: #134e4a;
+    }
+
+    .review-gap {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      color: #78350f;
+    }
+
+    .review-list strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+
+    /* ============ APPENDIX / HISTORY ============ */
+    .history-box {
+      margin-top: 16px;
+      background: var(--slate-100);
+      border: 1px dashed var(--slate-400);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--slate-700);
+      break-inside: avoid;
+    }
+
+    .history-box h4 {
+      font-size: 14px;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .toggle-cancelled {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-cancelled:hover {
+      background: var(--slate-200);
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-500);
+      line-height: 1.7;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 0; }
+      .hero { padding: 22px 18px; border-radius: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .pillar-grid { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+      .tab-btn { min-width: calc(50% - 6px); font-size: 13px; padding: 9px 8px; }
+    }
+
+    /* ============ PRINT STYLES ============ */
+    @media print {
+      body {
+        background: #ffffff;
+        padding-bottom: 0;
+        font-size: 12px;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .nav-bar, .hero-actions, .toggle-cancelled {
+        display: none !important;
+      }
+      .tab-section {
+        display: block !important;
+      }
+      .row-cancelled {
+        display: table-row !important;
+      }
+      .hero {
+        background: #1e3a5f !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        margin-bottom: 14px;
+        padding: 18px 20px;
+      }
+      .pillar-card, .card-box, .review-card {
+        box-shadow: none;
+      }
+      .pillar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .section {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badge">個人保單保障彙整報告｜有效保單雙軌健檢</div>
+          <h1>Erica（巫筠慧）保單保障一覽表</h1>
+          <p class="hero-sub">彙整保單：遠雄人壽（110/12/16 生效）＋ 台灣人壽（2023/12/25 生效）｜整理日期：2026/12/07</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-print" onclick="window.print()">🖨️ 列印 / 匯出 PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">現行有效年繳總保費</div>
+          <div class="kpi-val num">NT$ 60,277</div>
+          <div class="kpi-note num">平均約 $5,023 / 月（共 2 家保單）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">意外身故 / 失能最高</div>
+          <div class="kpi-val num">240 萬起</div>
+          <div class="kpi-note">壽險 40 萬＋意外險 200 萬</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">重大傷病 / 重度癌一次金</div>
+          <div class="kpi-val num">100 ～ 130 萬</div>
+          <div class="kpi-note">台壽重傷 100 萬＋遠雄癌險 30 萬</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">住院實支雜費 ＋ 意外實支</div>
+          <div class="kpi-val num">20 萬 ＋ 5 萬</div>
+          <div class="kpi-note">另含住院定額與終身日額雙重支援</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= TABS ================= -->
+    <nav class="nav-bar" aria-label="報告檢視切換">
+      <button class="tab-btn active" onclick="switchTab('all', this)">全部展開（完整報告）</button>
+      <button class="tab-btn" onclick="switchTab('overview', this)">六大保障與理賠試算</button>
+      <button class="tab-btn" onclick="switchTab('policies', this)">逐筆保單明細表</button>
+      <button class="tab-btn" onclick="switchTab('review', this)">健檢亮點與備註</button>
+    </nav>
+
+    <!-- ================= SECTION 1: 六大保障維度 ================= -->
+    <section class="section tab-section" data-section="overview">
+      <div class="section-header">
+        <h2 class="section-title">六大風險保障整合總覽</h2>
+        <span class="section-desc">將「遠雄人壽」與「台灣人壽」有效項目依風險類型加總呈現</span>
+      </div>
+
+      <div class="pillar-grid">
+        <!-- 1. 壽險 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-life">🛡️</div>
+              <div>
+                <div class="pillar-title">壽險保障（身故 / 全殘）</div>
+                <div class="pillar-sub">遠雄 FI5 ＋ 台壽 NTIW1201</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-ok">終身保障</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">400,000 元起</div>
+            <div class="big-desc">一般疾病身故／完全失能基本保額（隨利變保單年度或保價金調整）</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">遠雄 傳富新終身壽險 (FI5)</span><span class="item-val num">100,000 元</span></li>
+            <li><span class="item-name">台壽 傳承富足利變壽險 (NTIW1201)</span><span class="item-val num">300,000 元</span></li>
+            <li><span class="item-name">若因「意外」身故另加計 RHQ</span><span class="item-val num">合計 240 萬起</span></li>
+          </ul>
+          <div class="pillar-foot">FI5 按保額、表定年繳保費總和、保價金三者取大；NTIW1201 含宣告利率增值回饋與生命末期提前給付機制。</div>
+        </article>
+
+        <!-- 2. 意外險 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-accident">🩹</div>
+              <div>
+                <div class="pillar-title">意外傷害保障</div>
+                <div class="pillar-sub">遠雄 RHQ ＋ RHG ＋ MRD</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-ok">三合一齊全</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">200 萬 ＋ 5 萬實支</div>
+            <div class="big-desc">意外身故/失能 200 萬＋意外實支 5 萬＋意外住院 1,000/日</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">意外身故 / 1~11 級失能 (RHQ)</span><span class="item-val num">200 萬 (5%~100%)</span></li>
+            <li><span class="item-name">意外住院日額 (RHG，最高365日)</span><span class="item-val num">1,000 元 / 日</span></li>
+            <li><span class="item-name">意外加護 / 燒燙傷病房 (RHG)</span><span class="item-val num">合計 2,000 元 / 日</span></li>
+            <li><span class="item-name">意外骨折未住院津貼 (RHG)</span><span class="item-val num">依部位日數×500元</span></li>
+            <li><span class="item-name">意外醫療實支實付 (MRD)</span><span class="item-val num">50,000 元 / 次</span></li>
+          </ul>
+          <div class="pillar-foot">RHQ 續保至 150/12/16（80歲）；RHG 與 MRD 續保至 145/12/16（75歲）。</div>
+        </article>
+
+        <!-- 3. 住院與手術醫療 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-medical">🏥</div>
+              <div>
+                <div class="pillar-title">住院與手術醫療</div>
+                <div class="pillar-sub">台壽 NTYH1701（實支）＋ 遠雄 HJ5（終身）</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-ok">實支＋定額</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">雜費 20 萬 ＋ 日額 3,200</div>
+            <div class="big-desc">台壽實支實付（計畫三）搭配遠雄終身日額手術險</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">病房費實支限額 (NTYH1701)</span><span class="item-val num">2,000 元 / 日</span></li>
+            <li><span class="item-name">住院雜費＋住院手術共用 (NTYH1701)</span><span class="item-val num">200,000 元 / 次</span></li>
+            <li><span class="item-name">門診手術 / 特定處置 (NTYH1701)</span><span class="item-val num">50,000 元 / 次</span></li>
+            <li><span class="item-name">終身住院日額含出院補助 (HJ5 1~30日)</span><span class="item-val num">1,200 元 / 日</span></li>
+            <li><span class="item-name">終身加護/燒燙傷合計 (HJ5)</span><span class="item-val num">3,600 元 / 日</span></li>
+            <li><span class="item-name">終身住院/門診手術定額 (HJ5 1~100倍)</span><span class="item-val num">800 ～ 80,000 元</span></li>
+          </ul>
+          <div class="pillar-foot">NTYH1701 手術採健保 2-2-7 / 3-3-4-3 定義（門診年限6次），保證續保至 85 歲；HJ5 繳費至 130/12/16 後享終身保障。</div>
+        </article>
+
+        <!-- 4. 重大傷病 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-ci">💳</div>
+              <div>
+                <div class="pillar-title">重大傷病保障</div>
+                <div class="pillar-sub">台壽 金卡安心 NYCI0402</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-ok">見卡一次給付</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">1,000,000 元</div>
+            <div class="big-desc">取得健保重大傷病證明即一次給付（特定重傷最高 120 萬）</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">健保重大傷病（含積極治療癌症等）</span><span class="item-val num">1,000,000 元</span></li>
+            <li><span class="item-name">慢性腎衰竭(洗腎) / 肝硬化症 (+20%)</span><span class="item-val num">1,200,000 元</span></li>
+            <li><span class="item-name">急性心肌梗塞(重度) / 繞道手術</span><span class="item-val num">1,000,000 元</span></li>
+          </ul>
+          <div class="pillar-foot">一年定期保證續保至 85 歲（保費隨年齡階梯調整）；原遠雄 RN1 (50萬) 已解約並由本約擴大替代。</div>
+        </article>
+
+        <!-- 5. 癌症保障 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-cancer">🎗️</div>
+              <div>
+                <div class="pillar-title">癌症雙層防護</div>
+                <div class="pillar-sub">遠雄 HG6 (1單位終身) ＋ XCD (2單位定期)</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-ok">一次金＋療程</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">重癌一次金 30 萬（含重傷 130 萬）</div>
+            <div class="big-desc">癌症療程給付完整：住院 4,200/日＋手術＋化放療</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">初次罹患重度癌症 (HG6 10萬 + XCD 20萬)</span><span class="item-val num">300,000 元</span></li>
+            <li><span class="item-name">初次罹患輕度 / 初期(原位癌)</span><span class="item-val num">45,000 元</span></li>
+            <li><span class="item-name">癌症住院醫療＋補助 (HG6 1,800 + XCD 2,400)</span><span class="item-val num">4,200 元 / 日</span></li>
+            <li><span class="item-name">癌症在家療養 (XCD，依住院日數)</span><span class="item-val num">1,200 元 / 日</span></li>
+            <li><span class="item-name">癌症外科手術 (XCD 6萬 + HG6 依比率)</span><span class="item-val num">約 6.15萬 ～ 12 萬</span></li>
+            <li><span class="item-name">癌症門診 / 出院化放療 (HG6 + XCD)</span><span class="item-val num">1,800 ～ 2,200 元/次</span></li>
+          </ul>
+          <div class="pillar-foot">另有骨髓移植 18 萬、義乳重建 18 萬/側、義肢裝設 30 萬。XCD 續保至 140/12/16（70歲），HG6 終身有效。</div>
+        </article>
+
+        <!-- 6. 豁免與缺口提示 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <div class="pillar-icon-wrap">
+              <div class="pillar-icon icon-waiver">🔄</div>
+              <div>
+                <div class="pillar-title">保費豁免 &amp; 風險缺口</div>
+                <div class="pillar-sub">台壽 NTTW0803 ＋ 整體結構檢視</div>
+              </div>
+            </div>
+            <span class="pillar-badge badge-warn">留意疾病失能</span>
+          </div>
+          <div class="pillar-highlight">
+            <div class="big-num num">豁免年保額 24,056 元</div>
+            <div class="big-desc">2~9 級失能或嚴重燒燙傷時，豁免台壽附約後續保費</div>
+          </div>
+          <ul class="pillar-list">
+            <li><span class="item-name">豁免涵蓋項目 (NTYH1701 + NYCI0402)</span><span class="item-val num">9,906 + 14,150 元</span></li>
+            <li><span class="item-name">遠雄保單豁免附約</span><span class="item-val">未附加</span></li>
+            <li><span class="item-name">疾病失能 / 長照月扶助金</span><span class="item-val" style="color: var(--amber-700);">目前無獨立規劃</span></li>
+          </ul>
+          <div class="pillar-foot">台壽主約 NTIW1201 本身另帶契約特定失能豁免。建議日後可評估補強「疾病失能／長照」分期現金流。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: 跨保單理賠情境試算 ================= -->
+    <section class="section tab-section" data-section="overview">
+      <div class="section-header">
+        <h2 class="section-title">常見就醫與事故：跨保單理賠試算參考</h2>
+        <span class="section-desc">以下為「遠雄＋台壽」同時啟動時之理論合併理賠額度（實際依診斷書與收據核定）</span>
+      </div>
+      <div class="card-box">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">發生情境</th>
+                <th style="width: 34%;">啟動之保單與險種</th>
+                <th style="width: 42%;">合併保障額度 / 理賠內容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>情境 A｜一般疾病住院</strong><br><span style="font-size:12px;color:var(--slate-500);">例如：子宮肌瘤、膽結石等</span></td>
+                <td>台壽 <code>NTYH1701</code>（實支計畫三）<br>＋ 遠雄 <code>HJ5</code>（終身定額醫療）</td>
+                <td>
+                  • <strong>病房支援</strong>：實支 <span class="num">2,000/日</span> ＋ 定額 <span class="num">1,200/日</span> ＝ <strong>合計 <span class="num">3,200 元/日</span></strong><br>
+                  • <strong>雜費＋住院手術</strong>：實支限額 <span class="num">200,000 元</span> ＋ 定額手術 <span class="num">800～80,000 元</span><br>
+                  • <strong>住院前後門診</strong>：實支 <span class="num">1,200 元/次</span> ＋ 定額 <span class="num">200 元/次</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>情境 B｜門診手術（未住院）</strong><br><span style="font-size:12px;color:var(--slate-500);">例如：白內障水晶體、門診微創</span></td>
+                <td>台壽 <code>NTYH1701</code><br>＋ 遠雄 <code>HJ5</code></td>
+                <td>
+                  • <strong>門診手術實支</strong>：限額 <span class="num">50,000 元/次</span>（需符合健保 2-2-7/3-3-4-3，年上限 6 次）<br>
+                  • <strong>定額手術金</strong>：<span class="num">800 ～ 80,000 元/次</span>（依手術倍數表）
+                </td>
+              </tr>
+              <tr>
+                <td><strong>情境 C｜意外傷害事故</strong><br><span style="font-size:12px;color:var(--slate-500);">例如：車禍骨折、運動韌帶撕裂</span></td>
+                <td>遠雄 <code>RHQ</code> + <code>RHG</code> + <code>MRD</code><br>＋ 台壽 <code>NTYH1701</code> ＋ 遠雄 <code>HJ5</code></td>
+                <td>
+                  • <strong>門診擦傷/骨折未住院</strong>：意外實支 <span class="num">50,000 元</span> ＋ 骨折日額津貼（依部位天數×500元）<br>
+                  • <strong>意外住院</strong>：病房合計最高 <span class="num">4,200 元/日</span>（醫療 3,200＋意外日額 1,000）＋ 雜費實支 <span class="num">20 萬</span> ＋ 意外實支 <span class="num">5 萬</span><br>
+                  • <strong>意外失能 / 身故</strong>：依 1~11 級給付 <span class="num">10萬～200 萬</span>；意外身故共 <span class="num">240 萬起</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>情境 D｜初次罹患重度癌症</strong><br><span style="font-size:12px;color:var(--slate-500);">須積極/長期治療並領重大傷病卡</span></td>
+                <td>台壽 <code>NYCI0402</code>（重大傷病）<br>＋ 遠雄 <code>HG6</code> + <code>XCD</code> + <code>HJ5</code><br>＋ 台壽 <code>NTYH1701</code></td>
+                <td>
+                  • <strong>初次罹癌一次金</strong>：重傷 <span class="num">100 萬</span> ＋ 癌險 <span class="num">30 萬</span> ＝ <strong>合計 <span class="num">1,300,000 元</span></strong><br>
+                  • <strong>癌症住院醫療</strong>：癌險 <span class="num">4,200/日</span> ＋ 一般醫療 <span class="num">3,200/日</span> ＝ <strong>最高 <span class="num">7,400 元/日</span></strong><br>
+                  • <strong>標靶/自費藥物雜費</strong>：住院期間可用實支 <span class="num">200,000 元/次</span>，並搭配化放療、門診與手術定額補貼
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: 保單明細表 ================= -->
+    <section class="section tab-section" data-section="policies">
+      <div class="section-header">
+        <h2 class="section-title">現行保單逐筆明細一覽</h2>
+        <button class="toggle-cancelled" id="toggleCancelledBtn" onclick="toggleCancelledRows()">顯示已解約紀錄（2 項）</button>
+      </div>
+
+      <!-- 遠雄人壽 -->
+      <div class="card-box" style="margin-bottom: 18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+          <div>
+            <span class="tag-co tag-fg">遠雄人壽</span>
+            <strong style="font-size:16px;color:var(--navy-900);">保單生效日：民國 110/12/16（2021/12/16）</strong>
+          </div>
+          <div style="font-size:13px;color:var(--slate-600);">
+            現行有效 <strong>7 項</strong>｜年繳合計 <strong class="num" style="color:var(--navy-900);">26,922 元</strong>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項次 / 代號</th>
+                <th>險種名稱</th>
+                <th class="text-right">投保保額</th>
+                <th class="text-center">狀態</th>
+                <th>繳費 / 保障期間</th>
+                <th class="text-right">年繳保費</th>
+                <th class="text-right">累計已繳</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主約00</strong><br><code>FI5-20</code></td>
+                <td>遠雄人壽傳富新終身壽險(110) FI5</td>
+                <td class="text-right num">100,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">20年期 (110/12/16～130/12/16)<br><span style="font-size:12px;color:var(--slate-500);">保障至 180/12/16（終身）</span></td>
+                <td class="text-right num">3,500</td>
+                <td class="text-right num">17,500</td>
+              </tr>
+              <tr>
+                <td><strong>附約01</strong><br><code>HJ5-20</code></td>
+                <td>遠雄人壽新溫馨終身醫療健康保險附約(103) HJ5</td>
+                <td class="text-right num">800 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">20年期 (110/12/16～130/12/16)<br><span style="font-size:12px;color:var(--slate-500);">保障至 179/12/16（終身）</span></td>
+                <td class="text-right num">11,600</td>
+                <td class="text-right num">58,000</td>
+              </tr>
+              <tr class="row-cancelled" style="display:none;">
+                <td><strong>附約02</strong><br><code>RM1</code></td>
+                <td>遠雄人壽新康富醫療健康保險附約 RM1</td>
+                <td class="text-right num">1 計畫</td>
+                <td class="text-center"><span class="status-pill status-cancelled">解約</span></td>
+                <td class="num">原 110/12/16～149/12/16</td>
+                <td class="text-right num">0</td>
+                <td class="text-right num">11,034</td>
+              </tr>
+              <tr>
+                <td><strong>附約03</strong><br><code>RHQ</code></td>
+                <td>遠雄人壽新傷害保險附約 RHQ</td>
+                <td class="text-right num">2,000,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">1年期 續保至 150/12/16<br><span style="font-size:12px;color:var(--slate-500);">最高續保至 80 歲</span></td>
+                <td class="text-right num">1,400</td>
+                <td class="text-right num">7,000</td>
+              </tr>
+              <tr>
+                <td><strong>附約04</strong><br><code>RHG</code></td>
+                <td>遠雄人壽雄安康醫療日額給付傷害保險附約</td>
+                <td class="text-right num">1,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">1年期 續保至 145/12/16<br><span style="font-size:12px;color:var(--slate-500);">最高續保至 75 歲</span></td>
+                <td class="text-right num">550</td>
+                <td class="text-right num">2,750</td>
+              </tr>
+              <tr>
+                <td><strong>附約05</strong><br><code>MRD</code></td>
+                <td>遠雄人壽雄實在傷害醫療保險附約 MRD</td>
+                <td class="text-right num">50,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">1年期 續保至 145/12/16<br><span style="font-size:12px;color:var(--slate-500);">最高續保至 75 歲</span></td>
+                <td class="text-right num">859</td>
+                <td class="text-right num">4,295</td>
+              </tr>
+              <tr>
+                <td><strong>附約06</strong><br><code>HG6-20</code></td>
+                <td>遠雄人壽新癌症終身健康保險附約(99) (HG6-20)</td>
+                <td class="text-right num">1 單位</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">20年期 (110/12/16～130/12/16)<br><span style="font-size:12px;color:var(--slate-500);">保障至 179/12/16（終身）</span></td>
+                <td class="text-right num">5,205</td>
+                <td class="text-right num">26,025</td>
+              </tr>
+              <tr class="row-cancelled" style="display:none;">
+                <td><strong>附約07</strong><br><code>RN1</code></td>
+                <td>遠雄人壽保安康重大傷病一年定期健康保險附約 RN1</td>
+                <td class="text-right num">500,000 元</td>
+                <td class="text-center"><span class="status-pill status-cancelled">解約</span></td>
+                <td class="num">原 110/12/16～150/12/16</td>
+                <td class="text-right num">0</td>
+                <td class="text-right num">5,074</td>
+              </tr>
+              <tr>
+                <td><strong>附約08</strong><br><code>XCD</code></td>
+                <td>遠雄人壽一年定期癌症健康保險附約</td>
+                <td class="text-right num">2 單位</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td class="num">1年期 續保至 140/12/16<br><span style="font-size:12px;color:var(--slate-500);">最高續保至 70 歲</span></td>
+                <td class="text-right num">3,808</td>
+                <td class="text-right num">16,248</td>
+              </tr>
+              <tr class="subtotal-row">
+                <td colspan="5">遠雄人壽 現行有效險種小計（不含已解約項目）</td>
+                <td class="text-right num">26,922 元</td>
+                <td class="text-right num">131,818 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 台灣人壽 -->
+      <div class="card-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+          <div>
+            <span class="tag-co tag-tw">台灣人壽</span>
+            <strong style="font-size:16px;color:var(--navy-900);">保單生效日：2023/12/25（民國 112/12/25）</strong>
+          </div>
+          <div style="font-size:13px;color:var(--slate-600);">
+            現行有效 <strong>4 項</strong>｜年繳合計 <strong class="num" style="color:var(--navy-900);">33,355 元</strong>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>險種代碼</th>
+                <th>險種名稱</th>
+                <th class="text-right">投保保額</th>
+                <th class="text-center">狀態</th>
+                <th>保障年期 / 特性</th>
+                <th class="text-right">年繳保費</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>NTIW1201</code></td>
+                <td>台灣人壽傳承富足利率變動型終身壽險</td>
+                <td class="text-right num">300,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td>終身壽險｜含宣告利率增值回饋機制</td>
+                <td class="text-right num">9,180</td>
+              </tr>
+              <tr>
+                <td><code>NTYH1701</code></td>
+                <td>台灣人壽實實在在住院醫療健康保險附約</td>
+                <td class="text-right num">2,000 元<br><span style="font-size:11px;color:var(--slate-500);">(對應計畫三)</span></td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td>1年期實支實付｜保證續保至 85 歲</td>
+                <td class="text-right num">9,906</td>
+              </tr>
+              <tr>
+                <td><code>NYCI0402</code></td>
+                <td>台灣人壽金卡安心一年定期重大傷病健康保險附約</td>
+                <td class="text-right num">1,000,000 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td>1年期重大傷病｜保證續保至 85 歲</td>
+                <td class="text-right num">14,150</td>
+              </tr>
+              <tr>
+                <td><code>NTTW0803</code></td>
+                <td>台灣人壽新金關懷豁免保險費保險附約B型</td>
+                <td class="text-right num">24,056 元</td>
+                <td class="text-center"><span class="status-pill status-active">有效</span></td>
+                <td>2~9 級失能／嚴重燒燙傷豁免附約保費</td>
+                <td class="text-right num">119</td>
+              </tr>
+              <tr class="subtotal-row">
+                <td colspan="5">台灣人壽 年繳保費小計</td>
+                <td class="text-right num">33,355 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: 健檢亮點與建議 ================= -->
+    <section class="section tab-section" data-section="review">
+      <div class="section-header">
+        <h2 class="section-title">保單健檢亮點與實務提醒</h2>
+        <span class="section-desc">協助掌握保單配置優勢與日後補強方向</span>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <h3 style="color:var(--teal-700);">✅ 現行配置核心亮點</h3>
+          <ul class="review-list">
+            <li class="review-pro">
+              <strong>1. 保單優化成功：重傷額度翻倍、實支集中</strong>
+              先前遠雄 <code>RM1</code> 與 <code>RN1</code>（50萬重傷）解約後，於 2023/12/25 改透過台壽配置 <code>NYCI0402</code>（<strong>100萬重大傷病</strong>，含心梗/尿毒/肝硬化）與 <code>NTYH1701</code>（<strong>20萬雜費實支</strong>），並加上 <code>NTTW0803</code> 保費豁免，整體風險轉嫁更扎實。
+            </li>
+            <li class="review-pro">
+              <strong>2. 抗癌防護網十分立體（一次金＋療程）</strong>
+              重度癌症可同時啟動 <code>NYCI0402</code> (100萬) ＋ <code>HG6</code> (10萬) ＋ <code>XCD</code> (20萬)，合計 <strong>130 萬一次金</strong>；後續住院手術與放化療又有 <code>HG6</code>＋<code>XCD</code>（住院 4,200/日）及實支 20 萬支援。
+            </li>
+            <li class="review-pro">
+              <strong>3. 遠雄 20 年期主附約具「終身醫療＋終身防癌」底氣</strong>
+              <code>FI5</code>、<code>HJ5</code>、<code>HG6</code> 繳至 130/12/16（2041 年）即繳費期滿，往後無須再繳這三項保費（年省 20,305 元），仍持續擁有終身壽險、住院定額與基礎癌症保障。
+            </li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h3 style="color:var(--amber-700);">⚠️ 實務注意與可強化缺口</h3>
+          <ul class="review-list">
+            <li class="review-gap">
+              <strong>1. 疾病失能／長照月扶助缺口</strong>
+              目前的 200 萬失能保障（<code>RHQ</code>）僅限「<strong>意外</strong>」導致；若因疾病（如腦中風、神經退化等）引發長期失能照護需求，除 100 萬重大傷病一次金外，尚無按月給付的長照/失能扶助金。
+            </li>
+            <li class="review-gap">
+              <strong>2. 台壽實支 <code>NTYH1701</code> 手術 2-2-7 限制</strong>
+              此附約對手術的理賠認定須符合健保 2-2-7 或 3-3-4-3 條列項目，且門診手術單次限額為 5 萬元（年上限 6 次）。未來若遇自費額較高的門診處置，建議就醫前先確認手術名稱與代碼。
+            </li>
+            <li class="review-gap">
+              <strong>3. 一年期附約保費隨年齡階梯調整</strong>
+              <code>NYCI0402</code>、<code>NTYH1701</code> 與 <code>XCD</code> 為自然費率，隨年齡增長續保費率將逐步提高，建議每 3～5 年檢視一次保費結構與額度需求。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 附錄：資料夾歷史保單備註 -->
+      <div class="history-box">
+        <h4>📂 客戶資料夾既有歷史保單文件備註（供核對確認）</h4>
+        <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
+          <li>
+            <span class="tag-co tag-cy">朝陽人壽（現南山人壽承接）</span>
+            <strong>進階人生複利增額終身壽險</strong>：104/01/06 生效，保額 500,000 元、20 年期（至 124/01/06），附約「真意豁免保險費附約」，合計年繳 <strong>60,852 元</strong>。<em>（※本件為 2015 年留存保單資料，是否仍持續有效、已減額繳清或已解約，未計入上方有效保費，建議與保戶核對現況。）</em>
+          </li>
+          <li>
+            <strong>富邦產險個人健康暨傷害險《幸福久久 III》計畫二 PLUS</strong>：一年期產險，保險期間 110/11/10～111/11/10（已屆期），後續已由遠雄人壽 <code>RHQ / RHG / MRD</code> 承接意外保障。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      ※ 本保障一覽表係依據保戶提供之遠雄人壽、台灣人壽保單明細資料及公開商品條款架構彙整製作，僅供保單檢視與保障說明參考。<br />
+      實際理賠認定、給付金額及除外責任，仍以各保險公司正式保單條款、批註事項及保單面頁所載為準。
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(mode, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('.tab-section');
+      sections.forEach(sec => {
+        if (mode === 'all') {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = sec.dataset.section === mode ? 'block' : 'none';
+        }
+      });
+    }
+
+    function toggleCancelledRows() {
+      const rows = document.querySelectorAll('.row-cancelled');
+      const btn = document.getElementById('toggleCancelledBtn');
+      const isHidden = rows.length > 0 && rows[0].style.display === 'none';
+
+      rows.forEach(r => {
+        r.style.display = isHidden ? 'table-row' : 'none';
+      });
+      btn.textContent = isHidden ? '隱藏已解約紀錄（2 項）' : '顯示已解約紀錄（2 項）';
+    }
+  </script>
+</body>
+</html>
